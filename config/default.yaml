@@ -1,0 +1,68 @@
+# Cross-Validation Evaluation - Default Configuration
+# ====================================================
+# This file defines the default parameters for running
+# cross-validation evaluation workflows.
+
+# Dataset configuration
+dataset:
+  # Built-in dataset name: "iris", "digits", "wine", "breast_cancer"
+  # Or "synthetic" for generated data
+  name: "iris"
+  # Parameters for synthetic data (only used when name="synthetic")
+  synthetic:
+    n_samples: 1000
+    n_features: 20
+    n_informative: 10
+    n_classes: 3
+    random_state: 42
+
+# Estimator configuration
+estimator:
+  # Estimator type: "logistic_regression", "random_forest", "svc", "gradient_boosting"
+  type: "logistic_regression"
+  params:
+    max_iter: 200
+    random_state: 42
+
+# Cross-validation splitting strategy
+splitting:
+  # Strategy: "kfold", "stratified_kfold", "group_kfold", "repeated_stratified_kfold"
+  strategy: "stratified_kfold"
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+  # For repeated strategies
+  n_repeats: 3
+
+# Scoring metrics
+scoring:
+  # Primary metric (used for single-metric evaluation)
+  primary: "accuracy"
+  # Multiple metrics for cross_validate
+  metrics:
+    - "accuracy"
+    - "f1_weighted"
+    - "precision_weighted"
+    - "recall_weighted"
+
+# Cross-validation options
+cross_validation:
+  n_jobs: -1
+  verbose: 0
+  return_train_score: true
+  return_estimator: false
+
+# Learning curve configuration
+learning_curve:
+  train_sizes: [0.1, 0.25, 0.5, 0.75, 1.0]
+  scoring: "accuracy"
+
+# Output configuration
+output:
+  # Directory for saving results and plots
+  results_dir: "results"
+  # Save learning curve plot
+  save_plots: true
+  # Plot format: "png", "pdf", "svg"
+  plot_format: "png"
+  plot_dpi: 150
